@@ -453,9 +453,6 @@ function render(){
     const bal=s.inc-s.out,o=owe();
     const pend=TX.filter(t=>t.kind==='out').flatMap(t=>(t.reimb||[]).map((r,i)=>({t,r,i}))).filter(x=>!x.r.done);
     h+=warnH();
-    h+=sumH();
-    h+=`<div class="hero"><span class="lbl">${ic('leaf')}今月の収支</span><span class="big ${bal<0?'neg':''}">${bal<0?'−':''}${yen(Math.abs(bal))}</span>
-    <div class="pair"><div><span class="lbl">${ic('in')} 収入</span><br><span class="num">${yen(s.inc)}</span></div><div><span class="lbl">${ic('out')} 支出</span><br><span class="num">${yen(s.out)}</span></div></div></div>`;
     h+=quickH();
     h+=calH(L);
     const np=[0,1].map(nextPay);
@@ -463,6 +460,9 @@ function render(){
     h+=balH();
     h+=billsH();
     h+=allowH();
+    h+=`<div class="hero"><span class="lbl">${ic('leaf')}今月の収支</span><span class="big ${bal<0?'neg':''}">${bal<0?'−':''}${yen(Math.abs(bal))}</span>
+    <div class="pair"><div><span class="lbl">${ic('in')} 収入</span><br><span class="num">${yen(s.inc)}</span></div><div><span class="lbl">${ic('out')} 支出</span><br><span class="num">${yen(s.out)}</span></div></div></div>`;
+    h+=sumH();
     h+=fixedH();
     h+=budgetH(s);
     h+=goalsH();
